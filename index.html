@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podre da Semana - CS2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Podre da Semana</h1>
+            <p class="subtitle">Vote no podre dos podres da Lobby do RIP!</p>
+            
+            <!-- Autenticação -->
+            <div class="auth-section" id="auth-section">
+                <input type="text" id="username" placeholder="Seu nome para votar">
+                <button class="auth-btn" onclick="login()">Entrar</button>
+            </div>
+            
+            <div class="user-info" id="user-info" style="display: none;">
+                <span>Olá, <strong id="display-name"></strong>!</span>
+                <button class="logout-btn" onclick="logout()">Sair</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Histórico de Vencedores -->
+            <section class="history-section">
+                <h2>🏆 Histórico de Vencedores</h2>
+                <div class="history-grid" id="history-grid"></div>
+            </section>
+
+            <section class="voting-section" id="weekly-section">
+                <h2>📅 Podre da Semana</h2>
+                <div class="players-grid" id="weekly-players"></div>
+                <button class="vote-btn" onclick="vote('weekly')">Votar na Semana</button>
+                <div class="results" id="weekly-results"></div>
+            </section>
+
+            <section class="voting-section" id="monthly-section">
+                <h2>📅 Podre do Mês</h2>
+                <div class="players-grid" id="monthly-players"></div>
+                <button class="vote-btn" onclick="vote('monthly')">Votar no Mês</button>
+                <div class="results" id="monthly-results"></div>
+            </section>
+
+            <!-- Estatísticas dos Jogadores -->
+            <section class="stats-section">
+                <h2>📊 Estatísticas dos Jogadores</h2>
+                <div class="stats-grid" id="stats-grid"></div>
+            </section>
+
+            <section class="admin-section">
+                <h3>⚙️ Gerenciar Jogadores</h3>
+                <input type="text" id="player-name" placeholder="Nome do jogador">
+                <button class="add-btn" onclick="addPlayer()">Adicionar Jogador</button>
+                <div class="players-list" id="players-list"></div>
+                <button class="clear-btn" onclick="clearVotes('weekly')">Limpar Votos da Semana</button>
+                <button class="clear-btn" onclick="clearVotes('monthly')">Limpar Votos do Mês</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
